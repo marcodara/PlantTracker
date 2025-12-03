@@ -1,0 +1,126 @@
+<!-- src/app/features/auth/register/register.component.html -->
+<div class="register-container">
+  <div class="register-wrapper">
+    <p-card>
+      <ng-template pTemplate="header">
+        <div class="card-header">
+          <h2>Registrati</h2>
+          <p>Crea il tuo account per iniziare</p>
+        </div>
+      </ng-template>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+        <!-- Nome Field -->
+        <div class="form-field">
+          <label for="nome">Nome</label>
+          <input 
+            id="nome"
+            type="text" 
+            pInputText 
+            formControlName="nome"
+            placeholder="Il tuo nome"
+            [class.ng-invalid]="isFieldInvalid('nome')"
+            [class.ng-dirty]="nome?.dirty"
+          />
+          <small 
+            class="error-message" 
+            *ngIf="isFieldInvalid('nome')">
+            {{ getErrorMessage('nome') }}
+          </small>
+        </div>
+
+        <!-- Email Field -->
+        <div class="form-field">
+          <label for="email">Email</label>
+          <input 
+            id="email"
+            type="email" 
+            pInputText 
+            formControlName="email"
+            placeholder="esempio@email.com"
+            [class.ng-invalid]="isFieldInvalid('email')"
+            [class.ng-dirty]="email?.dirty"
+          />
+          <small 
+            class="error-message" 
+            *ngIf="isFieldInvalid('email')">
+            {{ getErrorMessage('email') }}
+          </small>
+        </div>
+
+        <!-- Password Field -->
+        <div class="form-field">
+          <label for="password">Password</label>
+          <p-password 
+            id="password"
+            formControlName="password"
+            placeholder="Crea una password"
+            [toggleMask]="true"
+            [feedback]="true"
+            styleClass="w-full"
+            [inputStyleClass]="isFieldInvalid('password') ? 'ng-invalid ng-dirty' : ''"
+          >
+            <ng-template pTemplate="footer" style="background-color: white!important; color: white;">
+              <p-divider></p-divider>
+              <p style="background-color: white!important;" class="password-hint">Suggerimenti</p>
+              <ul class="password-requirements">
+                <li>Almeno 6 caratteri</li>
+                <li>Usa lettere maiuscole e minuscole</li>
+                <li>Includi numeri e simboli</li>
+              </ul>
+            </ng-template>
+          </p-password>
+          <small 
+            class="error-message" 
+            *ngIf="isFieldInvalid('password')">
+            {{ getErrorMessage('password') }}
+          </small>
+        </div>
+
+        <!-- Confirm Password Field -->
+        <div class="form-field">
+          <label for="confirmPassword">Conferma Password</label>
+          <p-password 
+            id="confirmPassword"
+            formControlName="confirmPassword"
+            placeholder="Ripeti la password"
+            [toggleMask]="true"
+            [feedback]="false"
+            styleClass="w-full"
+            [inputStyleClass]="isFieldInvalid('confirmPassword') ? 'ng-invalid ng-dirty' : ''"
+          ></p-password>
+          <small 
+            class="error-message" 
+            *ngIf="isFieldInvalid('confirmPassword')">
+            {{ getErrorMessage('confirmPassword') }}
+          </small>
+          <small 
+            class="success-message" 
+            *ngIf="passwordsMatch() && confirmPassword?.dirty">
+            <i class="pi pi-check-circle"></i> Le password coincidono
+          </small>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="form-actions">
+          <p-button 
+            type="submit"
+            label="Registrati"
+            icon="pi pi-user-plus"
+            [loading]="loading"
+            [disabled]="loading"
+          ></p-button>
+        </div>
+
+        <!-- Link to Login -->
+        <div class="login-link">
+          <span>Hai già un account?</span>
+          <a routerLink="/login" class="link">Accedi</a>
+        </div>
+      </form>
+
+      <!-- Toast for messages -->
+      <p-toast position="top-right"></p-toast>
+    </p-card>
+  </div>
+</div>

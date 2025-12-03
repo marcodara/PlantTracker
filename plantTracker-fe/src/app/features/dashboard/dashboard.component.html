@@ -1,0 +1,102 @@
+<div class="dashboard-container">
+
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <div class="stat-card stat-temperatura">
+      <div class="stat-icon">
+        <i class="pi pi-sun"></i>
+      </div>
+      <div class="stat-content">
+        <span class="stat-label">Temperatura Media</span>
+        <span class="stat-value">{{ getAvgTemperatura() }}°C</span>
+      </div>
+    </div>
+
+    <div class="stat-card stat-umidita">
+      <div class="stat-icon">
+        <i class="pi pi-cloud"></i>
+      </div>
+      <div class="stat-content">
+        <span class="stat-label">Umidità Media</span>
+        <span class="stat-value">{{ getAvgUmidita() }}%</span>
+      </div>
+    </div>
+
+    <div class="stat-card stat-luminosita">
+      <div class="stat-icon">
+        <i class="pi pi-star"></i>
+      </div>
+      <div class="stat-content">
+        <span class="stat-label">Luminosità Media</span>
+        <span class="stat-value">{{ getAvgLuminosita() }} lux</span>
+      </div>
+    </div>
+
+    <div class="stat-card stat-misurazioni">
+      <div class="stat-icon">
+        <i class="pi pi-database"></i>
+      </div>
+      <div class="stat-content">
+        <span class="stat-label">Totale Misurazioni</span>
+        <span class="stat-value">{{ misurazioni.length }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts Grid -->
+  <div class="charts-grid">
+    <!-- Grafico principale - Andamento generale -->
+    <div class="chart-card chart-large">
+      <div class="chart-header">
+        <h5 class="chart-title">
+          <i class="pi pi-chart-line"></i>
+          Andamento Temporale
+        </h5>
+        <button pButton icon="pi pi-refresh" class="p-button-rounded p-button-text" 
+                (click)="loadMisurazioni()" pTooltip="Aggiorna dati"></button>
+      </div>
+      <div class="chart-body">
+        <p-chart type="line" [data]="basicData" [options]="basicOptions" />
+      </div>
+    </div>
+
+    <!-- Grafico Temperature -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <h6 class="chart-title">
+          <i class="pi pi-sun"></i>
+          Temperature Recenti
+        </h6>
+      </div>
+      <div class="chart-body chart-small">
+        <p-chart type="bar" [data]="temperaturaData" [options]="basicOptions" />
+      </div>
+    </div>
+
+    <!-- Grafico Valori Medi -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <h6 class="chart-title">
+          <i class="pi pi-chart-pie"></i>
+          Distribuzione Valori Medi
+        </h6>
+      </div>
+      <div class="chart-body chart-small">
+        <p-chart type="pie" [data]="umiditaData" [options]="basicOptions" />
+      </div>
+    </div>
+
+    <!-- Grafico Ultima Misurazione -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <h6 class="chart-title">
+          <i class="pi pi-compass"></i>
+          Ultima Misurazione
+        </h6>
+      </div>
+      <div class="chart-body chart-small">
+        <p-chart type="polarArea" [data]="luminositaData" [options]="basicOptions" />
+      </div>
+    </div>
+  </div>
+</div>

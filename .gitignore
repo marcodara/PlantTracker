@@ -1,0 +1,30 @@
+# ⛔ Escludi workspace Eclipse
+.metadata/
+
+# ========================
+# BACKEND - Spring Boot
+# ========================
+plantTracker/target/
+plantTracker/.classpath
+plantTracker/.project
+plantTracker/.settings/
+plantTracker/*.iml
+plantTracker/*.log
+plantTracker/.idea/
+plantTracker/*.class
+
+# ========================
+# FRONTEND - Angular
+# ========================
+plantTracker-fe/node_modules/
+plantTracker-fe/dist/
+plantTracker-fe/.angular/
+plantTracker-fe/npm-debug.log
+plantTracker-fe/yarn-debug.log
+plantTracker-fe/yarn-error.log
+
+# ========================
+# Files di sistema
+# ========================
+.DS_Store
+Thumbs.db

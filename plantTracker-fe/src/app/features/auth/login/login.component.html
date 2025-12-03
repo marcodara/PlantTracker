@@ -1,0 +1,73 @@
+<!-- src/app/features/auth/login/login.component.html -->
+<div class="login-container">
+  <div class="login-wrapper">
+    <p-card>
+      <ng-template pTemplate="header">
+        <div class="card-header">
+          <h2>Accedi</h2>
+          <p>Inserisci le tue credenziali per accedere</p>
+        </div>
+      </ng-template>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <!-- Email Field -->
+        <div class="form-field">
+          <label for="email">Email</label>
+          <input 
+            id="email"
+            type="email" 
+            pInputText 
+            formControlName="email"
+            placeholder="esempio@email.com"
+            [class.ng-invalid]="isFieldInvalid('email')"
+            [class.ng-dirty]="email?.dirty"
+          />
+          <small 
+            class="error-message" 
+            *ngIf="isFieldInvalid('email')">
+            {{ getErrorMessage('email') }}
+          </small>
+        </div>
+
+        <!-- Password Field -->
+        <div class="form-field">
+          <label for="password">Password</label>
+          <p-password 
+            id="password"
+            formControlName="password"
+            placeholder="Inserisci la password"
+            [toggleMask]="true"
+            [feedback]="false"
+            styleClass="w-full"
+            [inputStyleClass]="isFieldInvalid('password') ? 'ng-invalid ng-dirty' : ''"
+          ></p-password>
+          <small 
+            class="error-message" 
+            *ngIf="isFieldInvalid('password')">
+            {{ getErrorMessage('password') }}
+          </small>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="form-actions">
+          <p-button 
+            type="submit"
+            label="Accedi"
+            icon="pi pi-sign-in"
+            [loading]="loading"
+            [disabled]="loading"
+          ></p-button>
+        </div>
+
+        <!-- Link to Register -->
+        <div class="register-link">
+          <span>Non hai un account?</span>
+          <a routerLink="/register" class="link">Registrati</a>
+        </div>
+      </form>
+
+      <!-- Toast for messages -->
+      <p-toast position="top-right"></p-toast>
+    </p-card>
+  </div>
+</div>

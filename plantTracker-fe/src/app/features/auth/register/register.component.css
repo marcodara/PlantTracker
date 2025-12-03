@@ -1,0 +1,217 @@
+/* src/app/features/auth/register/register.component.css */
+
+.register-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  position: relative;
+  
+  /* Immagine di sfondo */
+  background-image: url('/images/background.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Overlay semitrasparente */
+.register-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+}
+
+.register-wrapper {
+  width: 100%;
+  max-width: 450px;
+  position: relative;
+  z-index: 1; /* Card sopra lo sfondo */
+}
+
+.register-wrapper ::ng-deep .p-card {
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.register-wrapper ::ng-deep .p-card-body {
+  padding: 2rem;
+  background-color: #ffffff;
+}
+
+.register-wrapper ::ng-deep .p-card-content {
+  background-color: #ffffff;
+}
+
+.card-header {
+  padding: 2rem 2rem 1rem 2rem;
+  text-align: center;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+}
+
+.card-header h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.card-header p {
+  margin: 0;
+  opacity: 0.9;
+  font-size: 0.95rem;
+}
+
+.form-field {
+  margin-bottom: 1.5rem;
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #495057;
+  font-size: 0.95rem;
+}
+
+.form-field input[type="text"],
+.form-field input[type="email"] {
+  width: 100%;
+}
+
+.form-field ::ng-deep .p-password {
+  width: 100%;
+}
+
+.form-field ::ng-deep .p-password input {
+  width: 100%;
+}
+
+.error-message {
+  display: block;
+  color: #e24c4c;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.success-message {
+  display: block;
+  color: #22c55e;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.success-message i {
+  margin-right: 0.25rem;
+}
+
+.form-field ::ng-deep input.ng-invalid.ng-dirty,
+.form-field ::ng-deep input.ng-invalid.ng-touched {
+  border-color: #e24c4c;
+}
+
+/* Password Strength Footer */
+.password-hint {
+  margin: 0.5rem 0 0.25rem 0;
+  font-weight: 600;
+  color: #495057;
+  font-size: 0.875rem;
+}
+
+.password-requirements {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.5rem 0 0 0;
+  font-size: 0.875rem;
+  color: #6c757d;
+}
+
+.password-requirements li {
+  padding: 0.25rem 0;
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.password-requirements li:before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #10b981;
+  font-weight: bold;
+}
+
+.form-actions {
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.form-actions ::ng-deep .p-button {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border: none;
+  transition: transform 0.2s ease;
+}
+
+.form-actions ::ng-deep .p-button:hover {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  transform: translateY(-2px);
+}
+
+.form-actions ::ng-deep .p-button:active {
+  transform: translateY(0);
+}
+
+.login-link {
+  text-align: center;
+  padding-top: 1rem;
+  color: #6c757d;
+  font-size: 0.95rem;
+}
+
+.login-link .link {
+  color: #10b981;
+  text-decoration: none;
+  font-weight: 600;
+  margin-left: 0.25rem;
+  transition: color 0.2s ease;
+}
+
+.login-link .link:hover {
+  color: #059669;
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .register-container {
+    padding: 0.5rem;
+  }
+
+  .card-header {
+    padding: 1.5rem 1rem 0.75rem 1rem;
+  }
+
+  .card-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .register-wrapper ::ng-deep .p-card-body {
+    padding: 1.5rem;
+  }
+
+  .form-field {
+    margin-bottom: 1.25rem;
+  }
+}
